@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nakul Ashok Patil - Portfolio</title>
+  <style>
+    /* Body with background image */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-image: url('/premium_photo-1675793715030-0584c8ec4a13.jpeg'); /* Your device background image */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Hero Section */
+    #heroSection {
+      min-height: 100vh; 
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    #heroSection h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      margin-top: 20px;
+    }
+
+    /* Section blocks */
+    .section {
+      display: none;
+      margin: 50px auto;
+      padding: 30px 20px;
+      max-width: 700px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #333;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .section.show {
+      display: block;
+      opacity: 1;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      color: #0077b6;
+    }
+
+    p, li {
+      font-size: 1.1em;
+      line-height: 1.6;
+      text-align: left;
+      opacity: 0; /* Start invisible for animation */
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    li.showItem, p.showItem {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    img.profile {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid white;
+    }
+
+    a {
+      color: #0077b6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media(max-width: 600px) {
+      #heroSection h1 {
+        font-size: 2em;
+      }
+      .section {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero Section with Profile Picture -->
+  <div id="heroSection">
+    <img src="/Profile.JPG" alt="Nakul Ashok Patil" class="profile">
+    <h1>NAKUL ASHOK PATIL</h1>
+  </div>
+
+  <!-- Education -->
+  <div id="educationSection" class="section">
+    <h2>Education</h2>
+    <p class="animateItem">MSc Data Science and Analytics, MTU, Cork</p>
+  </div>
+
+  <!-- Experience -->
+  <div id="experienceSection" class="section">
+    <h2>Experience</h2>
+    <p class="animateItem">Intern at Oasis Infobyte (Web Developer)</p>
+  </div>
+
+  <!-- Skills -->
+  <div id="skillsSection" class="section">
+    <h2>Skills</h2>
+    <ul>
+      <li class="animateItem">Python, SQL, Machine Learning, TensorFlow/Keras, Deep Learning</li>
+      <li class="animateItem">Computer Vision, NLP, Data Visualization, Cloud (AWS) Services</li>
+      <li class="animateItem">Big Data, DBMS, DSA, OOP</li>
+      <li class="animateItem">HTML, CSS, JS, React.js, Redux, MongoDB, AJAX, API</li>
+    </ul>
+  </div>
+
+  <!-- Tools -->
+  <div id="toolsSection" class="section">
+    <h2>Tools</h2>
+    <ul>
+      <li class="animateItem">Jupyter Notebook / Google Colab</li>
+      <li class="animateItem">Git, Docker, LeetCode, HackerRank</li>
+    </ul>
+  </div>
+
+  <!-- Contact -->
+  <div id="contactSection" class="section">
+    <h2>Contact</h2>
+    <p class="animateItem">Phone: +353 892234386</p>
+    <p class="animateItem">Email: <a href="mailto:nakulpatil1406@gmail.com">nakulpatil1406@gmail.com</a></p>
+    <p class="animateItem">GitHub: <a href="https://github.com/nakul4545" target="_blank">github.com/nakul4545</a></p>
+    <p class="animateItem">LinkedIn: <a href="https://www.linkedin.com/in/nakul-patil-482a911bb/" target="_blank">linkedin.com/in/nakul-patil</a></p>
+  </div>
+  
+  <script>
+    // Show sections one by one with scroll
+    function showSection(id, delay) {
+      setTimeout(() => {
+        const section = document.getElementById(id);
+        section.classList.add('show');
+        section.scrollIntoView({ behavior: 'smooth' });
+
+        // Animate items inside section
+        const items = section.querySelectorAll('.animateItem');
+        items.forEach((item, index) => {
+          setTimeout(() => {
+            item.classList.add('showItem');
+          }, index * 300); // 300ms between each item
+        });
+      }, delay);
+    }
+
+    // Sequence of sections reveal
+    showSection("educationSection", 1000);
+    showSection("experienceSection", 2500);
+    showSection("skillsSection", 4000);
+    showSection("toolsSection", 6000);
+    showSection("contactSection", 7500);
+  </script>
+
+</body>
+</html>
